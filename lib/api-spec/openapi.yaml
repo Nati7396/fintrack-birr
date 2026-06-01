@@ -3,20 +3,31 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Personal Finance Tracker API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: income
+    description: Income sources
+  - name: expenses
+    description: Expense entries
+  - name: budget
+    description: Budget settings
+  - name: savings
+    description: Savings goals
+  - name: recurring
+    description: Recurring expenses
+  - name: summary
+    description: Summaries and analytics
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +35,324 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /income:
+    get:
+      operationId: listIncome
+      tags: [income]
+      summary: List all income sources
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: Filter by month (YYYY-MM)
+      responses:
+        "200":
+          description: List of income entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Income"
+    post:
+      operationId: createIncome
+      tags: [income]
+      summary: Add an income source
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncomeInput"
+      responses:
+        "201":
+          description: Created income
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Income"
+
+  /income/{id}:
+    delete:
+      operationId: deleteIncome
+      tags: [income]
+      summary: Delete an income entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [expenses]
+      summary: List all expenses
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: Filter by month (YYYY-MM)
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+    post:
+      operationId: createExpense
+      tags: [expenses]
+      summary: Add an expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseInput"
+      responses:
+        "201":
+          description: Created expense
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+
+  /expenses/{id}:
+    delete:
+      operationId: deleteExpense
+      tags: [expenses]
+      summary: Delete an expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /budget:
+    get:
+      operationId: getBudget
+      tags: [budget]
+      summary: Get current budget settings
+      responses:
+        "200":
+          description: Budget settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Budget"
+    put:
+      operationId: upsertBudget
+      tags: [budget]
+      summary: Set or update monthly budget limit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetInput"
+      responses:
+        "200":
+          description: Updated budget
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Budget"
+
+  /savings:
+    get:
+      operationId: listSavings
+      tags: [savings]
+      summary: List all savings goals
+      responses:
+        "200":
+          description: Savings goals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SavingsGoal"
+    post:
+      operationId: createSavingsGoal
+      tags: [savings]
+      summary: Create a savings goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavingsGoalInput"
+      responses:
+        "201":
+          description: Created goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsGoal"
+
+  /savings/{id}:
+    patch:
+      operationId: updateSavingsGoal
+      tags: [savings]
+      summary: Update saved amount for a goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavingsGoalUpdate"
+      responses:
+        "200":
+          description: Updated goal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsGoal"
+    delete:
+      operationId: deleteSavingsGoal
+      tags: [savings]
+      summary: Delete a savings goal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /recurring:
+    get:
+      operationId: listRecurring
+      tags: [recurring]
+      summary: List all recurring expenses
+      responses:
+        "200":
+          description: Recurring expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RecurringExpense"
+    post:
+      operationId: createRecurring
+      tags: [recurring]
+      summary: Add a recurring expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecurringExpenseInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecurringExpense"
+
+  /recurring/{id}:
+    delete:
+      operationId: deleteRecurring
+      tags: [recurring]
+      summary: Delete a recurring expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /summary/monthly:
+    get:
+      operationId: getMonthlySummary
+      tags: [summary]
+      summary: Get summary for a month — total income, spent, balance, budget %
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: Month in YYYY-MM format. Defaults to current month.
+      responses:
+        "200":
+          description: Monthly summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonthlySummary"
+
+  /summary/categories:
+    get:
+      operationId: getCategorySummary
+      tags: [summary]
+      summary: Spending breakdown by category for a month
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+      responses:
+        "200":
+          description: Category breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategorySummary"
+
+  /summary/history:
+    get:
+      operationId: getMonthlyHistory
+      tags: [summary]
+      summary: Monthly history for the past N months
+      parameters:
+        - name: months
+          in: query
+          schema:
+            type: ["integer", "null"]
+          description: Number of months to return (default 6)
+      responses:
+        "200":
+          description: Monthly history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthlyHistory"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +363,203 @@ components:
       required:
         - status
 
+    Income:
+      type: object
+      required: [id, label, amount, month, createdAt]
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        amount:
+          type: number
+        month:
+          type: string
+          description: YYYY-MM
+        createdAt:
+          type: string
+
+    IncomeInput:
+      type: object
+      required: [label, amount]
+      properties:
+        label:
+          type: string
+        amount:
+          type: number
+        month:
+          type: ["string", "null"]
+
+    Expense:
+      type: object
+      required: [id, label, amount, category, month, createdAt]
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        month:
+          type: string
+        isRecurring:
+          type: boolean
+        createdAt:
+          type: string
+
+    ExpenseInput:
+      type: object
+      required: [label, amount, category]
+      properties:
+        label:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        month:
+          type: ["string", "null"]
+        isRecurring:
+          type: ["boolean", "null"]
+
+    Budget:
+      type: object
+      required: [id, monthlyLimit, month]
+      properties:
+        id:
+          type: integer
+        monthlyLimit:
+          type: number
+        month:
+          type: string
+
+    BudgetInput:
+      type: object
+      required: [monthlyLimit]
+      properties:
+        monthlyLimit:
+          type: number
+        month:
+          type: ["string", "null"]
+
+    SavingsGoal:
+      type: object
+      required: [id, name, targetAmount, savedAmount, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        targetAmount:
+          type: number
+        savedAmount:
+          type: number
+        deadline:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    SavingsGoalInput:
+      type: object
+      required: [name, targetAmount]
+      properties:
+        name:
+          type: string
+        targetAmount:
+          type: number
+        savedAmount:
+          type: ["number", "null"]
+        deadline:
+          type: ["string", "null"]
+
+    SavingsGoalUpdate:
+      type: object
+      properties:
+        savedAmount:
+          type: ["number", "null"]
+        name:
+          type: ["string", "null"]
+        targetAmount:
+          type: ["number", "null"]
+        deadline:
+          type: ["string", "null"]
+
+    RecurringExpense:
+      type: object
+      required: [id, label, amount, category, dayOfMonth, isActive, createdAt]
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        dayOfMonth:
+          type: integer
+          description: Day of month to auto-add (1-28)
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    RecurringExpenseInput:
+      type: object
+      required: [label, amount, category, dayOfMonth]
+      properties:
+        label:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        dayOfMonth:
+          type: integer
+
+    MonthlySummary:
+      type: object
+      required: [month, totalIncome, totalSpent, balance, budgetLimit, budgetUsedPercent]
+      properties:
+        month:
+          type: string
+        totalIncome:
+          type: number
+        totalSpent:
+          type: number
+        balance:
+          type: number
+        budgetLimit:
+          type: ["number", "null"]
+        budgetUsedPercent:
+          type: ["number", "null"]
+        budgetWarning:
+          type: boolean
+
+    CategorySummary:
+      type: object
+      required: [category, total, count, percent]
+      properties:
+        category:
+          type: string
+        total:
+          type: number
+        count:
+          type: integer
+        percent:
+          type: number
+
+    MonthlyHistory:
+      type: object
+      required: [month, totalIncome, totalSpent, balance]
+      properties:
+        month:
+          type: string
+        totalIncome:
+          type: number
+        totalSpent:
+          type: number
+        balance:
+          type: number

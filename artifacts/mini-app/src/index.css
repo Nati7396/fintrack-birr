@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Warm Coffee & Tej Theme */
+  --background: 30 33% 97%; /* #faf6f3 */
+  --foreground: 20 20% 15%; /* #2d231e */
+  
+  --card: 30 40% 99%;
+  --card-foreground: 20 20% 15%;
+  --card-border: 24 15% 90%;
+  
+  --popover: 30 33% 97%;
+  --popover-foreground: 20 20% 15%;
+  --popover-border: 24 15% 90%;
+  
+  --primary: 38 72% 51%; /* Tej Gold #da9f2b */
+  --primary-foreground: 20 20% 15%;
+  
+  --secondary: 20 18% 20%; /* Espresso #3c2f29 */
+  --secondary-foreground: 30 33% 97%;
+  
+  --muted: 24 20% 92%;
+  --muted-foreground: 20 10% 45%;
+  
+  --accent: 25 25% 88%;
+  --accent-foreground: 20 20% 15%;
+  
+  --destructive: 4 45% 48%; /* Warm Rust */
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 24 15% 88%;
+  --input: 24 15% 88%;
+  --ring: 38 72% 51%;
+
+  --chart-1: 38 72% 51%;
+  --chart-2: 20 18% 20%;
+  --chart-3: 15 30% 50%;
+  --chart-4: 45 40% 60%;
+  --chart-5: 25 20% 75%;
+
+  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 20 20% 10%; /* Very dark roast */
+  --foreground: 30 33% 97%;
+  
+  --card: 20 18% 13%;
+  --card-foreground: 30 33% 97%;
+  --card-border: 20 15% 20%;
+  
+  --popover: 20 18% 13%;
+  --popover-foreground: 30 33% 97%;
+  --popover-border: 20 15% 20%;
+  
+  --primary: 38 72% 51%;
+  --primary-foreground: 20 20% 10%;
+  
+  --secondary: 24 20% 25%;
+  --secondary-foreground: 30 33% 97%;
+  
+  --muted: 20 15% 20%;
+  --muted-foreground: 24 15% 70%;
+  
+  --accent: 20 15% 25%;
+  --accent-foreground: 30 33% 97%;
+  
+  --destructive: 4 45% 48%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 20 15% 22%;
+  --input: 20 15% 22%;
+  --ring: 38 72% 51%;
+
+  --chart-1: 38 72% 51%;
+  --chart-2: 25 30% 65%;
+  --chart-3: 15 40% 60%;
+  --chart-4: 45 50% 70%;
+  --chart-5: 20 25% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
